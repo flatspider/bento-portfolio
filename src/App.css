@@ -123,6 +123,253 @@
   letter-spacing: -1px;
 }
 
+/* ── Coffee Card ── */
+
+.coffee-inner {
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.coffee-card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  min-height: 200px;
+}
+
+.coffee-state {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 28px;
+  box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.coffee-state--active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.coffee-icon {
+  color: var(--text-tertiary);
+  margin-bottom: 16px;
+}
+
+.coffee-headline {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  line-height: 1.3;
+  color: var(--text-primary);
+  margin: 0;
+  text-align: center;
+}
+
+.coffee-subtext {
+  font-size: 14px;
+  color: var(--text-tertiary);
+  margin: 6px 0 0;
+  letter-spacing: -0.1px;
+}
+
+.coffee-swap {
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  vertical-align: bottom;
+  height: 1.4em;
+  width: 3.8em;
+}
+
+.coffee-swap-word {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 100%;
+  transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.coffee-swap-word--coffee {
+  top: 0;
+  transform: translateY(0);
+}
+
+.coffee-swap-word--beer {
+  top: 0;
+  transform: translateY(100%);
+}
+
+.coffee-card:hover .coffee-swap-word--coffee,
+.coffee-swap:hover .coffee-swap-word--coffee {
+  transform: translateY(-100%);
+}
+
+.coffee-card:hover .coffee-swap-word--beer,
+.coffee-swap:hover .coffee-swap-word--beer {
+  transform: translateY(0);
+}
+
+.coffee-cta {
+  margin-top: 24px;
+  padding: 10px 28px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  color: white;
+  background: var(--text-primary);
+  border: none;
+  border-radius: 980px;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+}
+
+.coffee-cta:hover {
+  opacity: 0.85;
+  transform: scale(1.02);
+}
+
+/* Form */
+
+.coffee-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.coffee-state .label {
+  margin-bottom: 8px;
+  align-self: flex-start;
+}
+
+.coffee-input,
+.coffee-select {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid #d2d2d7;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+  border-radius: 0;
+  -webkit-appearance: none;
+}
+
+.coffee-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.coffee-input:focus,
+.coffee-select:focus {
+  border-bottom-color: var(--text-primary);
+}
+
+.coffee-input:disabled,
+.coffee-select:disabled {
+  opacity: 0.5;
+}
+
+.coffee-select {
+  cursor: pointer;
+}
+
+.coffee-form-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.coffee-back {
+  padding: 0;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 500;
+  color: var(--text-tertiary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.coffee-back:hover {
+  color: var(--text-primary);
+}
+
+.coffee-back:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.coffee-submit {
+  padding: 10px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  color: white;
+  background: var(--text-primary);
+  border: none;
+  border-radius: 980px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  min-width: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.coffee-submit:hover {
+  opacity: 0.85;
+}
+
+.coffee-submit:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+/* Spinner */
+
+.coffee-spinner {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: coffee-spin 0.6s linear infinite;
+}
+
+@keyframes coffee-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Success */
+
+.coffee-state--success {
+  gap: 8px;
+}
+
+.coffee-success-text {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  color: var(--text-primary);
+  margin: 0;
+}
+
 /* ── About ── */
 
 .about-text {

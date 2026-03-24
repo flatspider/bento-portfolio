@@ -1,4 +1,5 @@
 import SquircleCard from "./SquircleCard";
+import CoffeeCard from "./CoffeeCard";
 import "./App.css";
 
 function App() {
@@ -18,12 +19,10 @@ function App() {
           </div>
         </SquircleCard>
 
-        {/* Photo */}
+        {/* Coffee */}
         <SquircleCard className="card-photo">
-          <div className="card-inner photo-inner">
-            <div className="photo-placeholder">
-              <span className="photo-initials">CM</span>
-            </div>
+          <div className="card-inner coffee-inner">
+            <CoffeeCard />
           </div>
         </SquircleCard>
 
