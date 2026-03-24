@@ -76,6 +76,10 @@
 
 /* ── Hero ── */
 
+.card-hero .squircle-card {
+  background: var(--bauhaus-blue);
+}
+
 .hero-inner {
   justify-content: center;
   padding: 48px 36px;
@@ -86,14 +90,14 @@
   font-weight: 600;
   letter-spacing: -2px;
   line-height: 1.0;
-  color: var(--text-primary);
+  color: #ffffff;
   margin: 0;
 }
 
 .hero-subtitle {
   font-size: 18px;
   font-weight: 400;
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.75);
   margin: 16px 0 0;
   letter-spacing: -0.2px;
 }
@@ -416,14 +420,28 @@
 
 /* ── Projects ── */
 
+.card-project1 .squircle-card,
+.card-project2 .squircle-card {
+  background: var(--bauhaus-yellow);
+}
+
+.project-link-wrapper {
+  cursor: pointer;
+}
+
 .project-inner {
   justify-content: space-between;
+}
+
+.card-project1 .label,
+.card-project2 .label {
+  color: rgba(29, 29, 31, 0.55);
 }
 
 .project-name {
   font-size: 22px;
   font-weight: 500;
-  color: var(--text-primary);
+  color: var(--bauhaus-black);
   margin: 0;
   letter-spacing: -0.4px;
 }
@@ -431,7 +449,7 @@
 .project-desc {
   font-size: 14px;
   line-height: 1.5;
-  color: var(--text-secondary);
+  color: rgba(29, 29, 31, 0.7);
   margin: 8px 0 0;
   flex: 1;
 }
@@ -439,13 +457,13 @@
 .project-link {
   font-size: 13px;
   font-weight: 500;
-  color: var(--text-tertiary);
+  color: rgba(29, 29, 31, 0.55);
   margin-top: 16px;
   transition: color 0.2s;
 }
 
 .squircle-wrapper:hover .project-link {
-  color: var(--text-primary);
+  color: var(--bauhaus-black);
 }
 
 /* ── Skills ── */
@@ -459,8 +477,8 @@
 .skill-pill {
   font-size: 13px;
   font-weight: 500;
-  color: var(--text-secondary);
-  background: var(--pill-bg);
+  color: #ffffff;
+  background: var(--bauhaus-blue);
   padding: 6px 14px;
   border-radius: 100px;
   letter-spacing: -0.1px;
@@ -502,6 +520,14 @@
 
 /* ── Contact ── */
 
+.card-contact .squircle-card {
+  background: var(--bauhaus-red);
+}
+
+.card-contact .label {
+  color: rgba(255, 255, 255, 0.6);
+}
+
 .contact-inner {
   justify-content: space-between;
 }
@@ -513,7 +539,7 @@
 }
 
 .contact-link {
-  color: var(--text-tertiary);
+  color: rgba(255, 255, 255, 0.75);
   transition: color 0.2s;
   display: flex;
   align-items: center;
@@ -521,7 +547,7 @@
 }
 
 .contact-link:hover {
-  color: var(--text-primary);
+  color: #ffffff;
 }
 
 /* ── Responsive ── */

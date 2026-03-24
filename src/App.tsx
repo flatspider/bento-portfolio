@@ -78,7 +78,12 @@ function App() {
 
         {/* Project 1 */}
         <SquircleCard className="card-project1">
-          <div className="card-inner project-inner">
+          <a
+            href="https://github.com/flatspider/harbor-watch"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="card-inner project-inner project-link-wrapper"
+          >
             <span className="label">Project</span>
             <h2 className="project-name">Harbor Watch</h2>
             <p className="project-desc">
@@ -86,12 +91,17 @@ function App() {
               ship tracking.
             </p>
             <span className="project-link">View project &rarr;</span>
-          </div>
+          </a>
         </SquircleCard>
 
         {/* Project 2 */}
         <SquircleCard className="card-project2">
-          <div className="card-inner project-inner">
+          <a
+            href="https://github.com/flatspider/bauhaus-bus"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="card-inner project-inner project-link-wrapper"
+          >
             <span className="label">Project</span>
             <h2 className="project-name">Bauhaus Bus</h2>
             <p className="project-desc">
@@ -99,7 +109,7 @@ function App() {
               design.
             </p>
             <span className="project-link">View project &rarr;</span>
-          </div>
+          </a>
         </SquircleCard>
 
         {/* Skills */}

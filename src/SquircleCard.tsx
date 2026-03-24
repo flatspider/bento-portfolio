@@ -5,14 +5,14 @@ interface SquircleCardProps {
   children: ReactNode;
   className?: string;
   radius?: number;
-  n?: number;
+  smoothing?: number;
 }
 
 export default function SquircleCard({
   children,
   className = "",
   radius = 24,
-  n = 5,
+  smoothing = 0.6,
 }: SquircleCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [path, setPath] = useState("");
@@ -24,14 +24,14 @@ export default function SquircleCard({
     const update = () => {
       const { width, height } = el.getBoundingClientRect();
       if (width > 0 && height > 0) {
-        setPath(generateSquirclePath(width, height, radius, n));
+        setPath(generateSquirclePath(width, height, radius, smoothing));
       }
     };
 
     const observer = new ResizeObserver(update);
     observer.observe(el);
     return () => observer.disconnect();
-  }, [radius, n]);
+  }, [radius, smoothing]);
 
   return (
     <div className={`squircle-wrapper ${className}`}>

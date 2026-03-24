@@ -8,6 +8,13 @@
   --card-bg: #ffffff;
   --pill-bg: #f5f5f7;
 
+  /* Bauhaus accent palette (deutan-safe) */
+  --bauhaus-blue:    #2952CC;
+  --bauhaus-yellow:  #E8A817;
+  --bauhaus-red:     #D94A1E;
+  --bauhaus-black:   #1d1d1f;
+  --bauhaus-cream:   #FFF8E7;
+
   font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
   font-size: 16px;
   line-height: 1.5;

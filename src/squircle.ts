@@ -1,79 +1,62 @@
 /**
- * Generates an SVG path string for a superellipse (squircle) rounded rectangle.
+ * iOS-style continuous (smooth) corners using cubic bezier curves.
  *
- * Apple's "continuous curvature" corners use a superellipse instead of circular arcs.
- * The formula: |x/a|^n + |y/b|^n = 1
- * CSS border-radius uses n=2 (circle). Apple uses n≈5, which creates a curve
- * where curvature increases gradually rather than jumping from 0 to 1/r.
+ * Standard CSS border-radius uses circular arcs — curvature jumps instantly
+ * from 0 (straight edge) to 1/r (arc). Apple's "continuous corners" ease into
+ * the curve: curvature rises from 0 gradually, peaks at the apex, then eases
+ * back to 0. No visible "break" where the straight meets the curve.
+ *
+ * Implementation: one cubic bezier per corner. The `smoothing` parameter
+ * extends the curve beyond the standard tangent point and lengthens the
+ * bezier handles, creating the gradual curvature ramp.
+ *
+ *   smoothing = 0   → circular arc (same as border-radius)
+ *   smoothing = 0.6 → iOS / macOS appearance
+ *   smoothing = 1   → maximum squircle
  */
 
-function superellipsePoint(angle: number, n: number): [number, number] {
-  const c = Math.cos(angle);
-  const s = Math.sin(angle);
-  return [
-    Math.sign(c) * Math.pow(Math.abs(c), 2 / n),
-    Math.sign(s) * Math.pow(Math.abs(s), 2 / n),
-  ];
-}
-
 export function generateSquirclePath(
-  width: number,
-  height: number,
-  radius: number,
-  n: number = 5,
-  pointsPerCorner: number = 64
+  w: number,
+  h: number,
+  cornerRadius: number,
+  cornerSmoothing: number = 0.6,
 ): string {
-  const r = Math.min(radius, width / 2, height / 2);
+  const r = Math.min(cornerRadius, w / 2, h / 2);
+  if (r <= 0) return `M0,0H${w}V${h}H0Z`;
 
-  if (r <= 0) {
-    return `M0,0H${width}V${height}H0Z`;
-  }
+  // How far the curve extends from the corner along each edge.
+  // Standard border-radius: p = r. With smoothing, p > r.
+  const maxP = Math.min(w, h) / 2;
+  const p = Math.min(r * (1 + cornerSmoothing), maxP);
 
-  // Corner centers and their angular ranges (clockwise from top-right)
-  const corners: Array<{
-    cx: number;
-    cy: number;
-    start: number;
-    end: number;
-  }> = [
-    { cx: width - r, cy: r, start: -Math.PI / 2, end: 0 },
-    { cx: width - r, cy: height - r, start: 0, end: Math.PI / 2 },
-    { cx: r, cy: height - r, start: Math.PI / 2, end: Math.PI },
-    { cx: r, cy: r, start: Math.PI, end: (3 * Math.PI) / 2 },
-  ];
+  // Bezier handle length. At smoothing=0 this equals the standard
+  // circular-arc magic number (κ ≈ 0.5523). As smoothing increases
+  // the handles grow proportionally, flattening the curve near the
+  // straight edges and concentrating curvature at the apex.
+  const kappa = 0.5523 + cornerSmoothing * 0.17;
+  const h1 = p * kappa;
 
-  const segments: string[] = [];
+  // Round to 2 decimals for a compact path string
+  const f = (n: number) => Math.round(n * 100) / 100;
 
-  // Start at beginning of top edge (end of top-left corner)
-  segments.push(`M${r},0`);
-
-  // Top edge
-  if (width - 2 * r > 0.01) {
-    segments.push(`L${width - r},0`);
-  }
-
-  // Generate each corner
-  for (let ci = 0; ci < corners.length; ci++) {
-    const { cx, cy, start, end } = corners[ci];
-
-    for (let i = 0; i <= pointsPerCorner; i++) {
-      const t = start + (end - start) * (i / pointsPerCorner);
-      const [nx, ny] = superellipsePoint(t, n);
-      const x = cx + r * nx;
-      const y = cy + r * ny;
-      segments.push(`L${x.toFixed(2)},${y.toFixed(2)}`);
-    }
-
-    // Straight edge after this corner (if there's room)
-    if (ci === 0 && height - 2 * r > 0.01) {
-      segments.push(`L${width},${height - r}`);
-    } else if (ci === 1 && width - 2 * r > 0.01) {
-      segments.push(`L${r},${height}`);
-    } else if (ci === 2 && height - 2 * r > 0.01) {
-      segments.push(`L0,${r}`);
-    }
-  }
-
-  segments.push("Z");
-  return segments.join(" ");
+  return [
+    `M${f(p)},0`,
+    // Top edge
+    `L${f(w - p)},0`,
+    // Top-right corner
+    `C${f(w - p + h1)},0 ${f(w)},${f(p - h1)} ${f(w)},${f(p)}`,
+    // Right edge
+    `L${f(w)},${f(h - p)}`,
+    // Bottom-right corner
+    `C${f(w)},${f(h - p + h1)} ${f(w - p + h1)},${f(h)} ${f(w - p)},${f(h)}`,
+    // Bottom edge
+    `L${f(p)},${f(h)}`,
+    // Bottom-left corner
+    `C${f(p - h1)},${f(h)} 0,${f(h - p + h1)} 0,${f(h - p)}`,
+    // Left edge
+    `L0,${f(p)}`,
+    // Top-left corner
+    `C0,${f(p - h1)} ${f(p - h1)},0 ${f(p)},0`,
+    "Z",
+  ].join(" ");
 }
