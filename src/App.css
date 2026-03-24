@@ -250,6 +250,14 @@
   gap: 12px;
 }
 
+.coffee-honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .coffee-state .label {
   margin-bottom: 8px;
   align-self: flex-start;
@@ -295,6 +303,13 @@
   justify-content: space-between;
   align-items: center;
   margin-top: 8px;
+}
+
+.coffee-form-message {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-tertiary);
 }
 
 .coffee-back {
