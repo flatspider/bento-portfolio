@@ -84,7 +84,6 @@ function App() {
             rel="noopener noreferrer"
             className="card-inner project-inner project-link-wrapper"
           >
-            <span className="label">Project</span>
             <h2 className="project-name">Harbor Watch</h2>
             <p className="project-desc">
               Real-time animated visualization of New York Harbor with live AIS
@@ -102,7 +101,6 @@ function App() {
             rel="noopener noreferrer"
             className="card-inner project-inner project-link-wrapper"
           >
-            <span className="label">Project</span>
             <h2 className="project-name">Bauhaus Bus</h2>
             <p className="project-desc">
               NYC transit app with real-time bus arrivals and Bauhaus-inspired
@@ -117,20 +115,13 @@ function App() {
           <div className="card-inner">
             <span className="label">Skills</span>
             <div className="skills-grid">
-              {[
-                "React",
-                "TypeScript",
-                "C#",
-                "Azure",
-                "Python",
-                "Django",
-                "Git",
-                "CI/CD",
-              ].map((skill) => (
-                <span key={skill} className="skill-pill">
-                  {skill}
-                </span>
-              ))}
+              {["React", "TypeScript", "C#", "Azure", "Git", "CI/CD"].map(
+                (skill) => (
+                  <span key={skill} className="skill-pill">
+                    {skill}
+                  </span>
+                ),
+              )}
             </div>
           </div>
         </SquircleCard>
@@ -142,11 +133,7 @@ function App() {
             <div className="edu-list">
               <div className="edu-item">
                 <span className="edu-school">Penn State</span>
-                <span className="edu-degree">BS, Economics</span>
-              </div>
-              <div className="edu-item">
-                <span className="edu-school">Carolina Code School</span>
-                <span className="edu-degree">Full-Stack Development</span>
+                <span className="edu-degree">B.S. in Economics</span>
               </div>
             </div>
           </div>
